@@ -1,10 +1,13 @@
 :root{
-    --bg-top: #fff7d6;
-    --bg-bottom: #f6e98a;
+    /* make page background a clean white and set blue accent colors */
+    --bg-top: #CBCDFA;
+    --bg-bottom: #CBCDFA;
     --max-width: 1100px;
-    --accent: #047a2a; /* green */
+    --accent: #2563eb; /* blue */
+    --accent-dark: #1e40af;
+    --modal-focus: #1d4ed8;
     --muted: #6b6b6b;
-    --card-bg: #fffef9;
+    --card-bg: #f6f7f9; /* light grey card background */
     --pill-bg: #f7f7f7;
     --danger: #d9544f;
     --drink: #2b7cff;
@@ -26,7 +29,7 @@ body{
 .container{width:100%; max-width:var(--max-width); margin:1.25rem auto; padding:0 1rem}
 
 /* Header */
-.site-header{background:#fff; box-shadow:0 6px 24px rgba(0,0,0,0.06); border-radius:12px; margin:1rem;}
+.site-header{background:#ffffff00; box-shadow:0 6px 24px rgba(0,0,0,0.06); border-radius:12px; margin:1rem;}
 .header-inner{max-width:var(--max-width); margin:0 auto; padding:1.25rem 1rem; text-align:center}
 .site-title{font-size:1.9rem; margin:0; letter-spacing:0.35rem; font-weight:800}
 
@@ -34,18 +37,18 @@ body{
 .top-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1rem 0}
 .status-wrap{display:flex; gap:.5rem; align-items:center}
 .status{padding:.45rem .75rem; border-radius:999px; font-weight:600; font-size:.95rem}
-.status--ok{background:#e8f7ea; color:#147a31; border:1px solid rgba(4,122,42,0.08)}
+.status--ok{background:#e8f9ff; color:#065fd4; border:1px solid rgba(37,99,235,0.08)}
 .status--error{background:#ffecec; color:#8a2b2b; border:1px solid rgba(217,84,79,0.06)}
 
 /* Filters */
 .type-filters{display:flex; gap:.5rem; align-items:center}
 .type-filters .chip{background:var(--pill-bg); border:1px solid #e6e6e6; padding:.45rem .9rem; border-radius:999px; cursor:pointer; font-weight:700; color:#0f172a}
 .type-filters .chip:hover{border-color:#cfcfcf}
-.type-filters .chip.active{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(4,122,42,0.12)}
+.type-filters .chip.active{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(37,99,235,0.12)}
 
 /* Create Button */
 .create-wrap{margin:1rem 0}
-.create-btn{width:100%; display:inline-block; background:var(--accent); color:#fff; border:0; padding:.95rem 1rem; border-radius:14px; font-weight:800; font-size:1.05rem; box-shadow:0 8px 24px rgba(4,122,42,0.14); cursor:pointer}
+.create-btn{width:100%; display:inline-block; background:var(--accent); color:#fff; border:0; padding:.95rem 1rem; border-radius:14px; font-weight:800; font-size:1.05rem; box-shadow:0 8px 24px rgba(37,99,235,0.14); cursor:pointer}
 
 /* Section title */
 .section-title{font-size:1.2rem; margin:1.25rem 0; text-align:left}
@@ -55,11 +58,16 @@ body{
 @media(min-width:860px){.card-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* Item card */
-.item-card{background:var(--card-bg); border-radius:12px; padding:1.25rem; box-shadow:0 6px 20px rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.04); position:relative}
-.item-heading{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
-.item-heading h3{margin:0; font-size:1.6rem; font-weight:700}
-.meta{display:flex; gap:.6rem; align-items:center; font-size:.9rem; color:var(--muted)}
-.meta .type{background:#f0f0f0; padding:.25rem .6rem; border-radius:999px; font-weight:700; text-transform:uppercase; font-size:.75rem}
+.item-card{
+    background:var(--card-bg); border-radius:12px; padding:1.25rem; box-shadow:0 6px 20px rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.04); position:relative}
+.item-heading{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
+.item-heading h3{
+    margin:0; font-size:1.6rem; font-weight:700}
+.meta{
+    display:flex; gap:.6rem; align-items:center; font-size:.9rem; color:var(--muted)}
+.meta .type{
+    background:#f0f0f0; padding:.25rem .6rem; border-radius:999px; font-weight:700; text-transform:uppercase; font-size:.75rem}
 .meta .calories, .meta .protein{background:transparent}
 
 /* Description under title */
@@ -77,7 +85,7 @@ body{
 
 /* Actions */
 .item-actions{display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem}
-.item-actions .edit-btn{background:#eef3ee; border:0; color:#145a2b; padding:.45rem .7rem; border-radius:999px; cursor:pointer}
+.item-actions .edit-btn{background:#eef7ff; border:0; color:var(--accent); padding:.45rem .7rem; border-radius:999px; cursor:pointer}
 .item-actions .delete-btn{background:var(--danger); color:#fff; border:0; padding:.45rem .7rem; border-radius:999px; cursor:pointer}
 
 /* Popover */
@@ -166,11 +174,11 @@ button {
 }
 
 button.save {
-    background: rgb(3, 136, 3);
+    background: var(--accent);
 }
 
 button.save:hover {
-    background-color: rgb(3, 103, 3);
+    background-color: var(--accent-dark);
 }
 
 button.cancel {
@@ -285,8 +293,7 @@ body.popover-open::before {
 @media(max-width:520px){ #formPopover .row.two-up{ grid-template-columns:1fr } }
 
 /* focus state */
-:root{ --modal-focus: #00C853 }
-#formPopover .field-input:focus, #formPopover .field-textarea:focus, #formPopover .field-select:focus, #formPopover input:focus, #formPopover textarea:focus, #formPopover select:focus { border-color:var(--modal-focus); box-shadow:0 6px 18px rgba(0,200,83,0.06), 0 0 0 6px rgba(0,200,83,0.04) }
+#formPopover .field-input:focus, #formPopover .field-textarea:focus, #formPopover .field-select:focus, #formPopover input:focus, #formPopover textarea:focus, #formPopover select:focus { border-color:var(--modal-focus); box-shadow:0 6px 18px rgba(37,99,235,0.06), 0 0 0 6px rgba(37,99,235,0.04) }
 
 /* validation / hint */
 #formPopover .validation { color:#d32f2f; display:none; font-size:0.85rem; margin-top:6px }
@@ -299,7 +306,7 @@ body.popover-open::before {
 /* buttons */
 #formPopover .btn { font-weight:600; font-size:14px; padding:10px 16px; border-radius:999px; cursor:pointer; min-width:96px; border:1px solid transparent }
 #formPopover .btn-cancel { background:#fff; color:#4b5563; border:1px solid #e6e9ee }
-#formPopover .btn-save { background: linear-gradient(180deg, #00C853, #00B24A); color:#fff; border:1px solid rgba(0,200,83,0.9); box-shadow:0 8px 20px rgba(0,200,83,0.12) }
+#formPopover .btn-save { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color:#fff; border:1px solid rgba(37,99,235,0.9); box-shadow:0 8px 20px rgba(37,99,235,0.12) }
 @media(max-width:420px){ #formPopover .footer-inner{ flex-direction: column-reverse; gap:10px; align-items:stretch } #formPopover .btn{ width:100%; min-width:0 } }
 
 /* Create button */
@@ -307,7 +314,7 @@ body.popover-open::before {
     margin: 2rem auto;
     padding: 1rem 2rem;
     font-size: 1.1rem;
-    background: rgb(3, 136, 3);
+    background:#6266EE;
     border: none;
     border-radius: 1rem;
     color: white;
@@ -316,7 +323,7 @@ body.popover-open::before {
 }
 
 #createButton:hover {
-    background: rgb(3, 103, 3);
+    background: var(--accent-dark);
 }
 
 #status p {
@@ -383,7 +390,7 @@ input[type=checkbox] {
 
 /* Set accent colour for inputs. */
 input {
-    accent-color: rgb(3, 136, 3);
+    accent-color: var(--accent);
 }
 
 /* Style default padding for form elements */
@@ -617,11 +624,11 @@ meter::-webkit-meter-even-less-good-value {
 }
 
 .edit-btn {
-    background: rgb(3, 136, 3);
+    background: var(--accent);
 }
 
 .edit-btn:hover {
-    background-color: rgb(3, 103, 3);
+    background-color: var(--accent-dark);
 }
 
 .delete-btn {
