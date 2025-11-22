@@ -1,18 +1,110 @@
-body {
-
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    text-align: center;
-    font-family: "Jost", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: rgb(238, 227, 144)
+:root{
+    --bg-top: #fff7d6;
+    --bg-bottom: #f6e98a;
+    --max-width: 1100px;
+    --accent: #047a2a; /* green */
+    --muted: #6b6b6b;
+    --card-bg: #fffef9;
+    --pill-bg: #f7f7f7;
+    --danger: #d9544f;
+    --drink: #2b7cff;
+    --meal: #ff8a2b;
 }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.page-wrap{min-height:100%; display:flex; flex-direction:column}
+.container{width:100%; max-width:var(--max-width); margin:1.25rem auto; padding:0 1rem}
+
+/* Header */
+.site-header{background:#fff; box-shadow:0 6px 24px rgba(0,0,0,0.06); border-radius:12px; margin:1rem;}
+.header-inner{max-width:var(--max-width); margin:0 auto; padding:1.25rem 1rem; text-align:center}
+.site-title{font-size:1.9rem; margin:0; letter-spacing:0.35rem; font-weight:800}
+
+/* Top row: status + filters */
+.top-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1rem 0}
+.status-wrap{display:flex; gap:.5rem; align-items:center}
+.status{padding:.45rem .75rem; border-radius:999px; font-weight:600; font-size:.95rem}
+.status--ok{background:#e8f7ea; color:#147a31; border:1px solid rgba(4,122,42,0.08)}
+.status--error{background:#ffecec; color:#8a2b2b; border:1px solid rgba(217,84,79,0.06)}
+
+/* Filters */
+.type-filters{display:flex; gap:.5rem; align-items:center}
+.type-filters .chip{background:var(--pill-bg); border:1px solid #e6e6e6; padding:.45rem .9rem; border-radius:999px; cursor:pointer; font-weight:700; color:#0f172a}
+.type-filters .chip:hover{border-color:#cfcfcf}
+.type-filters .chip.active{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(4,122,42,0.12)}
+
+/* Create Button */
+.create-wrap{margin:1rem 0}
+.create-btn{width:100%; display:inline-block; background:var(--accent); color:#fff; border:0; padding:.95rem 1rem; border-radius:14px; font-weight:800; font-size:1.05rem; box-shadow:0 8px 24px rgba(4,122,42,0.14); cursor:pointer}
+
+/* Section title */
+.section-title{font-size:1.2rem; margin:1.25rem 0; text-align:left}
+
+/* Grid */
+.card-grid{display:grid; grid-template-columns:1fr; gap:1rem; margin-bottom:2.5rem}
+@media(min-width:860px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Item card */
+.item-card{background:var(--card-bg); border-radius:12px; padding:1.25rem; box-shadow:0 6px 20px rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.04); position:relative}
+.item-heading{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem}
+.item-heading h3{margin:0; font-size:1.6rem; font-weight:700}
+.meta{display:flex; gap:.6rem; align-items:center; font-size:.9rem; color:var(--muted)}
+.meta .type{background:#f0f0f0; padding:.25rem .6rem; border-radius:999px; font-weight:700; text-transform:uppercase; font-size:.75rem}
+.meta .calories, .meta .protein{background:transparent}
+
+/* Description under title */
+.description p{margin:.6rem 0; color:#555}
+
+/* Stats strip */
+.stats-strip{display:flex; gap:1rem; align-items:center; background:rgba(0,0,0,0.02); padding:.5rem .75rem; border-radius:8px; margin:0.75rem 0}
+.stats-strip .stat{display:flex; gap:.5rem; align-items:center; font-weight:700; color:#333}
+
+/* Ingredients & Steps */
+.item-info{display:block; margin-top:.5rem}
+.item-info h4{margin:.4rem 0; font-size:0.95rem}
+.item-info ul{margin:0 0 0.5rem 1.25rem}
+.steps pre{white-space:pre-wrap; margin:0; color:#333}
+
+/* Actions */
+.item-actions{display:flex; gap:.5rem; justify-content:flex-end; margin-top:1rem}
+.item-actions .edit-btn{background:#eef3ee; border:0; color:#145a2b; padding:.45rem .7rem; border-radius:999px; cursor:pointer}
+.item-actions .delete-btn{background:var(--danger); color:#fff; border:0; padding:.45rem .7rem; border-radius:999px; cursor:pointer}
+
+/* Popover */
+.popover{display:none}
+.popover.open{display:block}
+.popover-panel{width:100%; max-width:720px; margin:3rem auto; background:#fff; border-radius:12px; padding:1.25rem; box-shadow:0 20px 50px rgba(0,0,0,0.16)}
+.popover-title{margin:0 0 .25rem 0}
+.popover-sub{margin:0 0 1rem 0; color:#666}
+.recipe-form .form-row{margin-bottom:0.9rem}
+.recipe-form label{display:block; font-weight:700; margin-bottom:.35rem}
+.recipe-form input, .recipe-form textarea, .recipe-form select{width:100%; padding:.6rem .75rem; border-radius:8px; border:1px solid #e6e6e6}
+.form-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:0.75rem}
+.form-actions{display:flex; gap:.75rem; justify-content:center; margin-top:1rem}
+.form-actions .primary{background:var(--accent); color:#fff; border:0; padding:.6rem 1rem; border-radius:10px}
+.form-actions .cancel{background:#efefef; border:0; padding:.6rem 1rem; border-radius:10px}
+
+/* small screens */
+@media(max-width:560px){
+    .site-title{font-size:1.45rem; letter-spacing:0.25rem}
+    .form-grid-2{grid-template-columns:1fr}
+    .top-row{flex-direction:column; align-items:stretch}
+    .type-filters{overflow:auto; padding-bottom:.25rem}
+}
+
+/* accessibility: dim backdrop when body has popover open */
+body.popover-open::before{content:''; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9998}
+
 
 
 h2 img {
@@ -103,46 +195,112 @@ button.cancel:hover {
     }
 }
 
-/* Popover styling */
-#formPopover {
-    max-width: 60rem;
-    padding: 2rem;
-    border: none;
-    border-radius: 1rem;
-    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.3);
-    margin: auto;
-    /* hidden by default for browsers without native popover support */
-    display: none;
-    background: white;
-    z-index: 1001;
-    position: relative;
-}
-
-#formPopover::backdrop {
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-/* visible state when .open is added (used by the JS fallback) */
-#formPopover.open {
-    display: block;
-    position: fixed;
-    left: 50%;
-    top: 10%;
-    transform: translateX(-50%);
-    max-width: 90vw;
-}
-
-/* simple page-level backdrop controlled by body class */
+/* Modal / Form (formPopover) - updated to match test modal design */
+/* Backdrop: dim + blur when body.popover-open is present */
 body.popover-open::before {
     content: '';
     position: fixed;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 1000;
+    inset: 0;
+    background: rgba(16, 24, 32, 0.52);
+    backdrop-filter: blur(4px) saturate(1.02);
+    -webkit-backdrop-filter: blur(4px) saturate(1.02);
+    z-index: 9998;
+    pointer-events: none;
 }
+
+/* Base hidden until opened by JS (adds .open and body.popover-open) */
+#formPopover {
+    display: none;
+}
+
+#formPopover.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal card */
+#formPopover .modal-card,
+#formPopover .popover-panel {
+    position: relative;
+    z-index: 10002;
+    width: min(560px, calc(100% - 48px));
+    max-width: 560px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(8, 18, 30, 0.22), 0 2px 6px rgba(8, 18, 30, 0.06);
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+/* Modal header */
+#formPopover .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+}
+#formPopover .modal-title-row { display:flex; align-items:center; gap:12px }
+#formPopover .modal-emoji { width:36px; height:36px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:18px; background:linear-gradient(180deg,#ffffff,#fcfcfc) }
+#formPopover .modal-title-text { margin:0; font-weight:600; font-size:18px; color:#0f172a }
+#formPopover .modal-close { background:transparent; border:0; font-size:22px; line-height:1; color:#374151; padding:6px 8px; cursor:pointer; border-radius:8px }
+#formPopover .modal-close:hover{ background: rgba(0,0,0,0.03) }
+
+/* Modal body: scrollable content */
+#formPopover .modal-body,
+#formPopover .popover-body { padding:18px 20px; overflow:auto; flex:1 1 auto; -webkit-overflow-scrolling:touch }
+
+/* Fields */
+#formPopover .field { margin-bottom:14px }
+#formPopover .field-label { display:block; margin-bottom:8px; font-weight:600; font-size:13px; color:#111827 }
+#formPopover .required { color:#ef4444; font-weight:600; margin-left:4px; font-size:12px }
+
+#formPopover .field-input, #formPopover .field-textarea, #formPopover .field-select,
+#formPopover input[id], #formPopover textarea[id], #formPopover select[id] {
+    width:100%;
+    border:1px solid #e6e9ee;
+    background:#fff;
+    padding:12px 14px;
+    border-radius:12px;
+    font-size:14px;
+    color:#0f172a;
+    transition: border-color .16s ease, box-shadow .16s ease;
+    outline:none;
+}
+#formPopover .field-textarea { min-height:96px; resize:vertical }
+
+/* select arrow */
+#formPopover .select-wrap { position:relative }
+#formPopover .field-select { -webkit-appearance:none; -moz-appearance:none; appearance:none; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23646E7A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position: right 12px center; padding-right:38px }
+
+/* two-column row */
+#formPopover .row.two-up { display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
+@media(max-width:520px){ #formPopover .row.two-up{ grid-template-columns:1fr } }
+
+/* focus state */
+:root{ --modal-focus: #00C853 }
+#formPopover .field-input:focus, #formPopover .field-textarea:focus, #formPopover .field-select:focus, #formPopover input:focus, #formPopover textarea:focus, #formPopover select:focus { border-color:var(--modal-focus); box-shadow:0 6px 18px rgba(0,200,83,0.06), 0 0 0 6px rgba(0,200,83,0.04) }
+
+/* validation / hint */
+#formPopover .validation { color:#d32f2f; display:none; font-size:0.85rem; margin-top:6px }
+#formPopover .hint { color:#6b6b6b; font-size:0.85rem }
+
+/* footer */
+#formPopover .modal-footer, #formPopover .popover-footer { padding:14px 20px; border-top:1px solid rgba(15,23,42,0.04); background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,1)) }
+#formPopover .footer-inner { display:flex; justify-content:flex-end; gap:12px }
+
+/* buttons */
+#formPopover .btn { font-weight:600; font-size:14px; padding:10px 16px; border-radius:999px; cursor:pointer; min-width:96px; border:1px solid transparent }
+#formPopover .btn-cancel { background:#fff; color:#4b5563; border:1px solid #e6e9ee }
+#formPopover .btn-save { background: linear-gradient(180deg, #00C853, #00B24A); color:#fff; border:1px solid rgba(0,200,83,0.9); box-shadow:0 8px 20px rgba(0,200,83,0.12) }
+@media(max-width:420px){ #formPopover .footer-inner{ flex-direction: column-reverse; gap:10px; align-items:stretch } #formPopover .btn{ width:100%; min-width:0 } }
 
 /* Create button */
 #createButton {
