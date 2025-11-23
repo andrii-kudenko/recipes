@@ -247,6 +247,7 @@ button.cancel:hover {
 @media (max-width: 1200px) {
     #contentArea {
         grid-template-columns: auto;
+        
     }
 }
 
@@ -271,6 +272,7 @@ body.popover-open::before {
 #formPopover.open {
     display: flex;
     position: fixed;
+    width: 100%;
     inset: 0;
     z-index: 10000;
     align-items: center;      /* vertical center  */
@@ -503,6 +505,7 @@ textarea:user-invalid+.validation {
     justify-content: center;
     gap: 0.5rem;
     text-align: left;
+    overflow: scroll;
 }
 
 .item-card h3 {
