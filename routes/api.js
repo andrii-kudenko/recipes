@@ -14,9 +14,9 @@ const prisma = new PrismaClient()
 
 // Connect to the database
 prisma.$connect().then(() => {
-    console.log('Prisma connected to MongoDB')
+    console.log('Prisma connected to DB')
 }).catch(err => {
-    console.error('Failed to connect to MongoDB:', err)
+    console.error('Failed to connect to DB:', err)
 })
 
 // ----- CREATE (POST) -----
@@ -25,7 +25,7 @@ prisma.$connect().then(() => {
 router.post('/data', async (req, res) => {
     try {
         // Remove the id field from request body if it exists
-        // MongoDB will auto-generate an ID for new records
+        // DB will auto-generate an ID for new records
         const { id, ...createData } = req.body
 
         const created = await prisma.recipes.create({

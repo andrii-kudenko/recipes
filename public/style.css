@@ -505,7 +505,7 @@ textarea:user-invalid+.validation {
     justify-content: center;
     gap: 0.5rem;
     text-align: left;
-    overflow: scroll;
+    overflow: auto auto;
 }
 
 .item-card h3 {
